@@ -19,6 +19,7 @@
         100 < FUM <=130-> aer MID
         FUM > 130      -> aer MIN        (intre 85 si 100 ramane unde este)
       cu histerezis, timp minim intre schimbari, limita de pasi si oprire pe limitatoare
+      fara citire valida de la termocuplu FUM (mai mult de SENSOR_FAULT_MS) -> aer MIN
     - buzzer: apasarea butonului tace alarma curenta (se rearmeaza cand alarma dispare)
     - PIR aprinde iluminarea LCD
     - 2 pagini (rotind encoderul): principala si Info
@@ -160,7 +161,7 @@ uint8_t   flapHits = 0;
 uint16_t  flapSteps = 0;
 uint32_t  flapT = 0, flapFaultT = 0, airChangeT = 0;
 
-enum AlarmId : uint8_t { AL_DT, AL_FUM, AL_FAULT, AL_FLAP, AL_COUNT };
+enum AlarmId : uint8_t { AL_DT, AL_FUM, AL_FAULT, AL_FLAP, AL_FUMDATA, AL_COUNT };
 struct Alarm { bool active = false; bool silenced = false; } alarms[AL_COUNT];
 
 enum Page : uint8_t { PG_MAIN, PG_INFO, PG_COUNT };
@@ -460,7 +461,16 @@ FlapPos decideAir(float t, FlapPos cur) {
 
 void airControlTask() {
   float t = temp[S_FUM];
-  if (isnan(t)) return;                          // fara citire valida pastreaza tinta curenta
+  if (isnan(t)) {
+    // fara citire valida de la termocuplu: dupa SENSOR_FAULT_MS (aceeasi conditie ca alarma de senzor)
+    // clapeta se inchide pe MIN, ca la temperatura prea mare a fumului; pana atunci pastreaza tinta
+    if (sensorFault(S_FUM) && airTarget != FP_MIN) {
+      airTarget = FP_MIN;
+      airChangeT = millis();
+      Serial.println("FUM fara citire valida: tinta aer = MIN");
+    }
+    return;
+  }
   FlapPos nt = decideAir(t, airTarget);
   if (nt != airTarget && (nt == FP_MIN || millis() - airChangeT >= AIR_DWELL_MS)) {
     airTarget = nt;
@@ -497,13 +507,14 @@ void evalAlarms() {
   if (!isnan(f))
     setAlarm(AL_FUM, alarms[AL_FUM].active ? f > (FUM_MAX - HYST_FUM) : f > FUM_MAX);
 
-  bool fault = sensorFault(S_CAZ) || sensorFault(S_TUR) || sensorFault(S_RTR) || sensorFault(S_FUM);
+  bool fault = sensorFault(S_CAZ) || sensorFault(S_TUR) || sensorFault(S_RTR);
   setAlarm(AL_FAULT, fault);
   setAlarm(AL_FLAP, flapState == FS_FAULT);
+  setAlarm(AL_FUMDATA, sensorFault(S_FUM));   // fara date de la termocuplu: clapeta se inchide pe MIN (vezi airControlTask)
 }
 
 const char* alarmText() {
-  static const char* const TXT[AL_COUNT] = { "START PB!!!", "Temp FUM mare!!!", "SENZOR DEFECT!!!", "CLAPETA BLOCATA!" };
+  static const char* const TXT[AL_COUNT] = { "START PB!!!", "Temp FUM mare!!!", "SENZOR DEFECT!!!", "CLAPETA BLOCATA!", "FUM - NO DATA" };
   uint8_t act[AL_COUNT], n = 0;
   for (uint8_t i = 0; i < AL_COUNT; i++) if (alarms[i].active) act[n++] = i;
   if (!n) return nullptr;
@@ -547,7 +558,7 @@ void i2cHealthTask() {
 //  ThingSpeak (task separat, pe nucleul 0: nu blocheaza clapeta si alarmele)
 //    field1 FUM, field2 CAZ, field3 TUR, field4 RTR, field5 TIT, field6 TIR,
 //    field7 pozitie clapeta (0=necunoscut, 1=MIN, 2=MID, 3=MAX),
-//    field8 masca alarme (1=dT, 2=fum, 4=senzor, 8=clapeta)
+//    field8 masca alarme (1=dT, 2=fum, 4=senzor, 8=clapeta, 16=FUM fara date)
 // ---------------------------------------------------------------------
 void appendField(char* url, size_t n, uint8_t idx, float v) {
   if (isnan(v)) return;
