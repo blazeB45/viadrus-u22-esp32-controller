@@ -84,7 +84,7 @@ Pinii GPIO6 … GPIO11 sunt ai memoriei flash și nu se folosesc.
 | GND (de obicei negru) | GND |
 | DATA (de obicei galben) | GPIO4, plus **o singură** rezistență de 4,7 kΩ între DATA și 3V3 |
 
-Culorile pot diferi, verifică pe sondele tale. Dacă cablurile sunt lungi (peste ~10 m) sau citirile sunt instabile: rezistență de 2,2 kΩ și cablu ecranat. Sondele trebuie să aibă adresele scrise în sketch (cele din programul vechi).
+Culorile pot diferi, verifică pe sondele folosite. Dacă cablurile sunt lungi (peste ~10 m) sau citirile sunt instabile: rezistență de 2,2 kΩ și cablu ecranat. Sondele trebuie să aibă adresele scrise în sketch (cele din programul vechi).
 
 ### MAX6675 + termocuplu K
 | Pin modul | Unde |
@@ -197,14 +197,14 @@ Polaritatea firelor decide ce impuls deschide clapeta. Dacă "deschis" face inve
 
 ## 6. De verificat înainte de prima alimentare
 
-1. **Curentul motorului.** L298N nu limitează curentul și suportă 2 A pe canal. Măsoară rezistența R a unei bobine a motorului. La 12 V curentul e cam (12 − 2,5) / R. Un NEMA 17 de 1,5 … 2 A are bobine de 1 … 3 Ω, deci ar cere mult peste 2 A, iar modulul s-ar încălzi puternic, ca la tine. Soluții: tensiune mai mică pe modul, un motor cu bobine de rezistență mai mare, sau alt driver cu limitare de curent (cere modificări în cod). Notează marcajul motorului și rezistența bobinei.
+1. **Curentul motorului.** L298N nu limitează curentul și suportă 2 A pe canal. Măsoară rezistența R a unei bobine a motorului. La 12 V curentul e cam (12 − 2,5) / R. Un NEMA 17 de 1,5 … 2 A are bobine de 1 … 3 Ω, deci ar cere mult peste 2 A, iar modulul s-ar încălzi puternic. Soluții: tensiune mai mică pe modul, un motor cu bobine de rezistență mai mare, sau alt driver cu limitare de curent (cere modificări în cod). Marcajul motorului și rezistența bobinei se trec în secțiunea 7.
 2. **LCD:** încearcă întâi varianta A (3,3 V).
 3. **Prima alimentare fără sarcini:** 12 V cu motorul și solenoidul deconectate. Măsoară 5 V pe pinul 5V al ESP32 și 3,3 V pe 3V3. Abia apoi conectezi motorul și solenoidul.
 4. **Fără scurtcircuite:** verifică cu multimetrul că +12V nu are continuitate cu niciun GPIO și că 3V3 nu are continuitate cu GND.
-5. **USB:** când programezi pe USB, deconectează 5 V de la buck, dacă nu știi că placa ta are protecție între USB și pinul 5V.
+5. **USB:** când programezi pe USB, deconectează 5 V de la buck, dacă placa nu are protecție între USB și pinul 5V.
 6. **Cabluri:** ecranate pentru termocuplu, sonde și comutatoare, trase separat de firele de 12 V ale motorului și solenoidului.
 7. Apoi urmează planul de test din articol.
 
 ## 7. Date care mai lipsesc
 
-Marcajul motorului și rezistența bobinei, tensiunea și curentul sursei, tipul comutatoarelor, solenoidul (2 sau 3 fire, durata impulsului din fișă). Completează-le aici când le ai.
+Marcajul motorului și rezistența bobinei, tensiunea și curentul sursei, tipul comutatoarelor, solenoidul (2 sau 3 fire, durata impulsului din fișă). De completat.

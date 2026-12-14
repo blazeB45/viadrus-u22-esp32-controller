@@ -85,7 +85,7 @@ GPIO6 to GPIO11 belong to the flash memory and are not used.
 | GND (usually black) | GND |
 | DATA (usually yellow) | GPIO4, plus **one** 4.7 kohm resistor between DATA and 3V3 |
 
-Wire colours can differ, check your probes. With long cables (over about 10 m) or unstable readings: use 2.2 kohm and shielded cable. The probes must be the ones whose addresses are in the sketch (the ones from the old program).
+Wire colours can differ, check the probes used. With long cables (over about 10 m) or unstable readings: use 2.2 kohm and shielded cable. The probes must be the ones whose addresses are in the sketch (the ones from the old program).
 
 ### MAX6675 + K thermocouple
 | Module pin | Goes to |
@@ -95,7 +95,7 @@ Wire colours can differ, check your probes. With long cables (over about 10 m) o
 | SCK | GPIO25 |
 | CS | GPIO26 |
 | SO | GPIO36 |
-| T+ / T- (terminals) | the thermocouple; follow the markings on the module (if the temperature goes down when you heat it, the polarity is reversed) |
+| T+ / T- (terminals) | the thermocouple; follow the markings on the module (if the temperature goes down when it is heated, the polarity is reversed) |
 
 Keep the thermocouple wires away from the motor and solenoid wires.
 
@@ -198,14 +198,14 @@ The polarity of the wires decides which pulse opens the flap. If "open" does the
 
 ## 6. Before the first power-up
 
-1. **Motor current.** The L298N does not limit current and is rated 2 A per channel. Measure the resistance R of one motor coil. At 12 V the current is roughly (12 - 2.5) / R. A NEMA 17 rated 1.5 to 2 A has coils of 1 to 3 ohm, which would draw far more than 2 A, and the module would get very hot. Options: a lower voltage on the module, a motor with higher coil resistance, or another driver with current limiting (which needs code changes). Write down the motor's marking and the coil resistance.
+1. **Motor current.** The L298N does not limit current and is rated 2 A per channel. Measure the resistance R of one motor coil. At 12 V the current is roughly (12 - 2.5) / R. A NEMA 17 rated 1.5 to 2 A has coils of 1 to 3 ohm, which would draw far more than 2 A, and the module would get very hot. Options: a lower voltage on the module, a motor with higher coil resistance, or another driver with current limiting (which needs code changes). The motor's marking and the coil resistance go in section 7.
 2. **LCD:** try variant A (3.3 V) first.
 3. **First power-up without loads:** 12 V with the motor and the solenoid disconnected. Measure 5 V on the ESP32 5V pin and 3.3 V on 3V3. Only then connect the motor and the solenoid.
 4. **No shorts:** check with the multimeter that +12V has no continuity with any GPIO and that 3V3 has none with GND.
-5. **USB:** when programming over USB, disconnect the 5 V from the buck converter, unless you know your board has protection between USB and the 5V pin.
+5. **USB:** when programming over USB, disconnect the 5 V from the buck converter, unless the board has protection between USB and the 5V pin.
 6. **Cables:** shielded for the thermocouple, probes and switches, routed away from the 12 V wires of the motor and the solenoid.
 7. Then follow the test plan in the article.
 
 ## 7. Missing data
 
-The motor marking and coil resistance, the voltage and current of the supply, the type of the switches, the solenoid (2 or 3 wires, pulse time from its datasheet). Fill them in here when you have them.
+The motor marking and coil resistance, the voltage and current of the supply, the type of the switches, the solenoid (2 or 3 wires, pulse time from its datasheet). To be completed.
