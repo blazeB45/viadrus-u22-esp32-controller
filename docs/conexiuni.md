@@ -197,7 +197,7 @@ Polaritatea firelor decide ce impuls deschide clapeta. Dacă "deschis" face inve
 
 ## 6. De verificat înainte de prima alimentare
 
-1. **Curentul motorului.** L298N nu limitează curentul și suportă 2 A pe canal. Măsoară rezistența R a unei bobine a motorului. La 12 V curentul e cam (12 − 2,5) / R. Un NEMA 17 de 1,5 … 2 A are bobine de 1 … 3 Ω, deci ar cere mult peste 2 A, iar modulul s-ar încălzi puternic. Soluții: tensiune mai mică pe modul, un motor cu bobine de rezistență mai mare, sau alt driver cu limitare de curent (cere modificări în cod). Marcajul motorului și rezistența bobinei se trec în secțiunea 7.
+1. **Motorul pe L298N.** L298N nu limitează curentul, iar motorul NEMA 17 e alimentat direct. Montajul funcționează așa de circa 2 ani în varianta veche: modulul alimentează motorul doar cât durează o mișcare, iar în rest ENA este oprit (GPIO23 pe LOW), deci puterea disipată rămâne mică. Aceeași logică este în sketch. L298N nu este un driver ideal pentru un NEMA 17: nu limitează curentul prin bobine și pierde circa 2 V pe punte, căldură pe care o disipă singur. Drivere cu limitare de curent (de exemplu A4988, DRV8825 sau TMC2209) sunt probabil o soluție mai bună, dar au nevoie de semnale STEP/DIR și de modificări în cod. Aici s-a păstrat L298N, pentru că montajul a funcționat deja ani de zile.
 2. **LCD:** încearcă întâi varianta A (3,3 V).
 3. **Prima alimentare fără sarcini:** 12 V cu motorul și solenoidul deconectate. Măsoară 5 V pe pinul 5V al ESP32 și 3,3 V pe 3V3. Abia apoi conectezi motorul și solenoidul.
 4. **Fără scurtcircuite:** verifică cu multimetrul că +12V nu are continuitate cu niciun GPIO și că 3V3 nu are continuitate cu GND.

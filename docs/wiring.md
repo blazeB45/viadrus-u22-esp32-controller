@@ -198,7 +198,7 @@ The polarity of the wires decides which pulse opens the flap. If "open" does the
 
 ## 6. Before the first power-up
 
-1. **Motor current.** The L298N does not limit current and is rated 2 A per channel. Measure the resistance R of one motor coil. At 12 V the current is roughly (12 - 2.5) / R. A NEMA 17 rated 1.5 to 2 A has coils of 1 to 3 ohm, which would draw far more than 2 A, and the module would get very hot. Options: a lower voltage on the module, a motor with higher coil resistance, or another driver with current limiting (which needs code changes). The motor's marking and the coil resistance go in section 7.
+1. **The motor on the L298N.** The L298N does not limit current, and the NEMA 17 is driven directly. This arrangement has worked for about two years in the old version: the module powers the motor only while a move lasts, and ENA is off (GPIO23 LOW) the rest of the time, so the dissipated power stays low. The sketch keeps the same logic. The L298N is not an ideal driver for a NEMA 17: it does not limit the coil current and it drops about 2 V across the bridge, which it dissipates as heat. Drivers with current limiting (for example A4988, DRV8825 or TMC2209) are probably a better solution, but they need STEP/DIR signals and changes in the code. The L298N is kept here because this arrangement has already worked for years.
 2. **LCD:** try variant A (3.3 V) first.
 3. **First power-up without loads:** 12 V with the motor and the solenoid disconnected. Measure 5 V on the ESP32 5V pin and 3.3 V on 3V3. Only then connect the motor and the solenoid.
 4. **No shorts:** check with the multimeter that +12V has no continuity with any GPIO and that 3V3 has none with GND.
