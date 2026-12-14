@@ -23,7 +23,7 @@ The ESP32 only watches, warns and moves the two flaps. The circulation pumps are
 
 ## Wiring
 
-Full connection list, parts and resistors (in Romanian): [docs/conexiuni.md](docs/conexiuni.md).
+Full connection list, parts and resistors: [docs/wiring.md](docs/wiring.md) (Romanian version: [docs/conexiuni.md](docs/conexiuni.md)).
 
 ## Build
 
