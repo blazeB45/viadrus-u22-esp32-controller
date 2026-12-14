@@ -21,6 +21,10 @@ The ESP32 only watches, warns and moves the two flaps. The circulation pumps are
 - 20x4 LCD (I2C), 2 pages, rotary encoder, PIR backlight
 - NTP time, ThingSpeak upload from a separate task, watchdog, I2C bus recovery
 
+## Wiring
+
+Full connection list, parts and resistors (in Romanian): [docs/conexiuni.md](docs/conexiuni.md).
+
 ## Build
 
 Arduino IDE, board **ESP32 Dev Module**, Arduino-ESP32 core 3.x (2.x also works).
