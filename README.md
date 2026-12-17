@@ -24,6 +24,10 @@ The ESP32 only watches, warns and moves the two flaps. The circulation pumps are
 ## Wiring
 
 Full connection list, parts and resistors: [docs/wiring.md](docs/wiring.md) (Romanian version: [docs/conexiuni.md](docs/conexiuni.md)).
+![Viadrus U22 ESP controller schematic 1](/sch/viadrus-schematic-1.svg)
+![Viadrus U22 ESP controller schematic 2](/sch/viadrus-schematic-2.svg)
+![Viadrus U22 ESP controller schematic 3](/sch/viadrus-schematic-3.svg)
+
 
 ## Build
 
